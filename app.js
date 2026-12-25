@@ -38,32 +38,28 @@ const rows = [
 ];
 const maps=rows.map(([title,mb,group,keywords],i)=>({id:i+1,title,mb,group,keywords,url:officialRoot+'atlas'+String(i+4).padStart(2,'0')+'.pdf'}));
 const $=id=>document.getElementById(id);
-let bundled=new Map(),favorites=new Set(),selected='all',query='',view='grid',activeId=null,activePage=0,zoom=1,fit=true,toastTimer=null,openToken=0;
+let bundled=new Map(),selected='all',query='',view='grid',activeId=null,activePage=0,zoom=1,fit=true,toastTimer=null,openToken=0;
 function prefRead(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function prefWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-favorites=new Set(prefRead('atlas-favorites',[]));view=prefRead('atlas-view','grid')==='list'?'list':'grid';
+view=prefRead('atlas-view','grid')==='list'?'list':'grid';
 async function loadBundled(){try{let items=window.AMAMI_ATLAS_MANIFEST;if(!items){const res=await fetch('./assets/maps/manifest.json');if(!res.ok)throw new Error('HTTP '+res.status);items=await res.json();}bundled=new Map(items.filter(x=>Number.isInteger(x.id)&&x.pages?.length&&x.thumbnail).map(x=>[x.id,x]));}catch(e){toast('軽量版の一覧を読み込めません。原本PDFは利用できます。')}}
 function availableRecord(id){return bundled.get(id)}
 function filesize(bytes){if(bytes<1024*1024)return Math.max(1,Math.round(bytes/1024))+' KB';return (bytes/1024/1024).toFixed(1)+' MB'}
 function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3600)}
-function favButton(n){return favorites.has(n)?'★':'☆'}
-function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);prefWrite('atlas-favorites',[...favorites]);render();if(activeId===id)updateViewerFavorite()}
 function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim()}
-function matches(m){if(selected==='favorite'&&!favorites.has(m.id))return false;if(!['all','favorite'].includes(selected)&&m.group!==selected)return false;const text=norm('map'+m.id+' map '+m.id+' '+m.title+' '+m.keywords+' '+groups.find(g=>g.id===m.group).label);return norm(query).split(' ').every(word=>text.includes(word))}
-function renderFilters(){const opts=[{id:'all',label:'すべての資料',count:24},{id:'favorite',label:'お気に入り',count:favorites.size},...groups.map(g=>({...g,count:maps.filter(m=>m.group===g.id).length}))];$('filters').replaceChildren(...opts.map(item=>{const b=document.createElement('button');b.type='button';b.className='filter'+(selected===item.id?' active':'');b.setAttribute('aria-pressed',selected===item.id);const mark=document.createElement('span');mark.className='cat-dot';mark.style.setProperty('--swatch',item.tone||'#6c8779');mark.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=item.label;const count=document.createElement('span');count.className='count';count.textContent=item.count;b.append(mark,name,count);b.onclick=()=>{selected=item.id;render()};return b}));$('sectionTitle').textContent=opts.find(x=>x.id===selected)?.label||'すべての資料'}
+function matches(m){if(!['all'].includes(selected)&&m.group!==selected)return false;const text=norm('map'+m.id+' map '+m.id+' '+m.title+' '+m.keywords+' '+groups.find(g=>g.id===m.group).label);return norm(query).split(' ').every(word=>text.includes(word))}
+function renderFilters(){const opts=[{id:'all',label:'すべての資料',count:24},...groups.map(g=>({...g,count:maps.filter(m=>m.group===g.id).length}))];$('filters').replaceChildren(...opts.map(item=>{const b=document.createElement('button');b.type='button';b.className='filter'+(selected===item.id?' active':'');b.setAttribute('aria-pressed',selected===item.id);const mark=document.createElement('span');mark.className='cat-dot';mark.style.setProperty('--swatch',item.tone||'#6c8779');mark.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=item.label;const count=document.createElement('span');count.className='count';count.textContent=item.count;b.append(mark,name,count);b.onclick=()=>{selected=item.id;render()};return b}));$('sectionTitle').textContent=opts.find(x=>x.id===selected)?.label||'すべての資料'}
 function thumbURL(id){return bundled.get(id)?.thumbnail||null}
 function createCard(m){const g=groups.find(x=>x.id===m.group),card=document.createElement('article');card.className='card';card.style.setProperty('--tone',g.tone);card.style.setProperty('--wash',g.wash);const open=document.createElement('button');open.className='card-open';open.type='button';open.setAttribute('aria-label','Map '+m.id+' '+m.title+' を閲覧');open.onclick=()=>openViewer(m.id);const cover=document.createElement('div');cover.className='cover';const t=thumbURL(m.id);if(t){cover.classList.add('hasImage');const im=document.createElement('img');im.src=t;im.alt='';im.loading='lazy';cover.append(im)}else{const c=document.createElement('div');c.className='cover-notes';const num=document.createElement('div');num.className='cover-map';num.textContent='Map '+String(m.id).padStart(2,'0');const kind=document.createElement('div');kind.className='cover-type';kind.textContent=g.label;const symbol=document.createElement('div');symbol.className='cover-symbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=g.symbol;c.append(num,kind);cover.append(c,symbol)}
- const body=document.createElement('div');body.className='card-body';const kicker=document.createElement('div');kicker.className='card-kicker';if(bundled.has(m.id)){kicker.textContent='Map '+m.id+' ・ Web閲覧'}else{kicker.textContent='Map '+m.id+' ・ '+g.label}const title=document.createElement('h3');title.textContent=m.title;body.append(kicker,title);open.append(cover,body);
- const f=document.createElement('button');f.type='button';f.className='fav';f.textContent=favButton(m.id);f.setAttribute('aria-label','Map '+m.id+' お気に入り');f.setAttribute('aria-pressed',favorites.has(m.id));f.onclick=()=>toggleFavorite(m.id);
- const footer=document.createElement('div');footer.className='card-footer';const sz=document.createElement('span');sz.textContent=availableRecord(m.id)?'画像 '+filesize(availableRecord(m.id).bytes):'PDF '+m.mb+' MB';const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';link.href=m.url;link.textContent='原本PDF';footer.append(sz,link);card.append(open,footer,f);return card}
-function render(){renderFilters();const filtered=maps.filter(matches);$('grid').className='cards'+(view==='list'?' list':'');$('grid').replaceChildren(...filtered.map(createCard));$('empty').hidden=filtered.length>0;$('resultCount').textContent=filtered.length+' 件';const count=maps.filter(m=>availableRecord(m.id)).length;$('savedCount').textContent=count+' / 24';$('progressFill').style.width=count/24*100+'%';$('sizeLabel').textContent=count===24?'全資料を閲覧できます':'一部の資料は原本PDFをご利用ください';$('gridView').setAttribute('aria-pressed',view==='grid');$('listView').setAttribute('aria-pressed',view==='list')}
+ const body=document.createElement('div');body.className='card-body';const kicker=document.createElement('div');kicker.className='card-kicker';if(bundled.has(m.id)){kicker.textContent='Map '+m.id+' ・ Web閲覧'}else{kicker.textContent='Map '+m.id+' ・ '+g.label}const title=document.createElement('h3');title.textContent=m.title;body.append(kicker,title);if(lookupAvailable(m.id,bundled.get(m.id))){const badge=document.createElement('span');badge.className='lookup-badge';badge.textContent='📍 地点参照';body.append(badge)}open.append(cover,body);
+ const footer=document.createElement('div');footer.className='card-footer';const sz=document.createElement('span');sz.textContent=availableRecord(m.id)?'画像 '+filesize(availableRecord(m.id).bytes):'PDF '+m.mb+' MB';const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';link.href=m.url;link.textContent='原本PDF';footer.append(sz,link);card.append(open,footer);return card}
+function render(){renderFilters();const filtered=maps.filter(matches);$('grid').className='cards'+(view==='list'?' list':'');$('grid').replaceChildren(...filtered.map(createCard));$('empty').hidden=filtered.length>0;$('resultCount').textContent=filtered.length+' 件';$('gridView').setAttribute('aria-pressed',view==='grid');$('listView').setAttribute('aria-pressed',view==='list')}
 function setView(v){view=v;prefWrite('atlas-view',v);render()}
 $('search').addEventListener('input',e=>{query=e.target.value;render()});$('gridView').onclick=()=>setView('grid');$('listView').onclick=()=>setView('list');$('resetFilters').onclick=()=>{selected='all';query='';$('search').value='';render()};
-function updateViewerFavorite(){$('viewerFav').textContent=favButton(activeId);$('viewerFav').setAttribute('aria-pressed',favorites.has(activeId))}
 function syncBody(){document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'))}
 function closeViewer(){if($('viewer').open)$('viewer').close()}
 $('viewer').addEventListener('close',()=>{openToken++;activeId=null;releaseImage();syncBody()});
-$('closeViewer').onclick=closeViewer;$('viewerFav').onclick=()=>toggleFavorite(activeId);
+$('closeViewer').onclick=closeViewer;
 function releaseImage(){clearLookup();$('mapImage').removeAttribute('src')}
 function openViewer(id){if(!maps.some(m=>m.id===id))return;activeId=id;activePage=0;fit=true;zoom=1;$('fetchNote').textContent='';if(!$('viewer').open)$('viewer').showModal();syncBody();showViewer()}
 function showViewer(){
@@ -73,7 +69,7 @@ function showViewer(){
  $('viewerTitle').textContent=m.title;$('viewerSource').href=m.url;$('unloadedSource').href=m.url;
  $('viewerMeta').textContent=r?'Web軽量版'+' '+filesize(r.bytes)+' • 原本 '+m.mb+' MB':'原本PDF '+m.mb+' MB';
  $('prevMap').disabled=m.id===1;$('nextMap').disabled=m.id===24;$('zoomTools').hidden=!r;
- $('unloaded').hidden=!!r;$('imageStage').hidden=!r;$('pageControls').hidden=!r||r.pages.length<2;updateViewerFavorite();
+ $('unloaded').hidden=!!r;$('imageStage').hidden=!r;$('pageControls').hidden=!r||r.pages.length<2;
  configureLookup(m.id,r);if(!r){$('canvasArea').classList.remove('can-pan');return;}
  activePage=Math.max(0,Math.min(r.pages.length-1,activePage));$('pageCounter').textContent=(activePage+1)+' / '+r.pages.length;
  $('prevPage').disabled=activePage===0;$('nextPage').disabled=activePage===r.pages.length-1;
@@ -97,6 +93,8 @@ $('viewer').addEventListener('keydown' ,e=>{if(e.key==='+'||e.key==='='){e.preve
 // Each supported map has a lossless indexed mask aligned to its bundled
 // image. The same interaction can be reused for additional map legends.
 const lookupMaps=window.AMAMI_ATLAS_LOOKUPS||{};
+function lookupAvailable(id,record){const conf=lookupMaps[id];return conf&&record?.sourceSha256===conf.sourceSha256?conf:null}
+
 const maskCache=new Map();
 let lookupConfig=null,lookupEnabled=true,lookupPoint=null,lookupGeneration=0;
 const lookupPointers=new Set();
@@ -106,12 +104,12 @@ function clearLookup(){
 }
 function configureLookup(id,record){
  clearLookup();
- const config=lookupMaps[id];
- lookupConfig=config&&record?.sourceSha256===config.sourceSha256?config:null;
+ lookupConfig=lookupAvailable(id,record);
  lookupEnabled=true;
  $('lookupToggle').hidden=!lookupConfig;
  $('lookupToggle').setAttribute('aria-pressed','true');
  $('lookupHint').hidden=!lookupConfig;
+ $('lookupHint').textContent=lookupConfig?.hint||'地図上をタップすると、凡例の地質名・年代を表示します（参考）';
  $('canvasArea').classList.toggle('lookup-active',!!lookupConfig);
 }
 $('lookupToggle').onclick=()=>{
@@ -145,7 +143,7 @@ function lookupText(title,names,detail){
   const row=document.createElement('div');row.className='lookup-result';
   const chip=document.createElement('span');chip.className='lookup-swatch';chip.style.backgroundColor=item.color;
   const text=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('span');
-  name.textContent=item.name;meta.textContent=item.group+' · '+item.period;
+  name.textContent=item.name;meta.textContent=[item.group,item.detail||item.period].filter(Boolean).join(' · ');
   text.append(name,meta);row.append(chip,text);result.append(row);
  }
  if(detail){const note=document.createElement('p');note.textContent=detail;result.append(note)}
@@ -182,7 +180,7 @@ async function inspectLocation(clientX,clientY){
   const l=Math.max(0,px-radius),t=Math.max(0,py-radius),w=Math.min(config.width,px+radius+1)-l,h=Math.min(config.height,py+radius+1)-t;
   const pixels=ctx.getImageData(l,t,w,h).data;
   const center=pixels[4*((py-t)*w+px-l)];
-  if(!config.classes[center]){lookupText('判定対象外',[],'海域・凡例・地質データのない位置です。');return}
+  if(!config.classes[center]){lookupText('判定対象外',[],'海域・凡例・参照データのない位置です。');return}
   const tally={};let unknown=0,total=0;
   for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
    if(Math.hypot(l+dx-px,t+dy-py)>radius)continue;
@@ -190,8 +188,12 @@ async function inspectLocation(clientX,clientY){
   }
   const alternatives=Object.entries(tally).filter(([k,n])=>Number(k)!==center&&n>=Math.max(2,total*.08)).sort((a,b)=>b[1]-a[1]);
   const ambiguous=alternatives.length>0||unknown/total>.15;
-  const candidates=[config.classes[center],...alternatives.slice(0,2).map(([k])=>config.classes[k])];
-  lookupText(ambiguous?'境界付近・候補':config.title+'（参考）',candidates,ambiguous?'位置や境界によって異なります。拡大して再確認してください。':'');
+  const codes=[center,...alternatives.slice(0,2).map(([k])=>Number(k))];
+  const uncertain=codes.some(k=>config.classes[k].candidates);
+  const ids=[...new Set(codes.flatMap(k=>config.classes[k].candidates||[k]))];
+  const candidates=ids.map(k=>config.classes[k]).filter(Boolean);
+  const detail=[ambiguous?'位置や境界によって異なります。拡大して再確認してください。':'',uncertain?'同じ色や模様の凡例を区別できないため、候補を表示しています。':''].filter(Boolean).join(' ');
+  lookupText(ambiguous?'境界付近・候補':uncertain?'判定候補（参考）':config.title+'（参考）',candidates,detail);
  }catch(e){if(token===lookupGeneration)lookupText('判定できません',[],'参照データを読み込めません。再読み込みしてお試しください。')}
 }
 area.addEventListener('pointerdown',e=>{

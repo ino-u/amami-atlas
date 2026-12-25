@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#163f39">
 <title>AMAMI ATLAS | 奄美の自然環境アトラス</title>
 <meta name="description" content="奄美群島の自然環境資料を探す個人用デジタルアトラス。">
-<link rel="stylesheet" href="./style.css?v=1.2">
+<link rel="stylesheet" href="./style.css?v=1.3">
 </head>
 <body>
 <header class="topbar">
@@ -17,15 +17,11 @@
 </header>
 <main id="catalog">
   <section class="intro">
-    <div><p class="eyebrow">自然環境アトラス 2023 · v1.2</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
+    <div><p class="eyebrow">自然環境アトラス 2023 · v1.3</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
   </section>
   <div class="shell">
     <aside class="sidebar" aria-label="資料の分類">
       <div class="sideheading">テーマ</div><div id="filters" class="filters"></div>
-      <div class="library-status">
-        <span>閲覧できる資料</span><strong id="savedCount">0 / 24</strong>
-        <div class="progress"><div id="progressFill"></div></div><p id="sizeLabel">読み込み中</p>
-      </div>
     </aside>
     <section class="content" aria-label="地図資料一覧">
       <div class="toolbar"><div class="searchwrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="資料・テーマ・Map番号を検索" aria-label="資料を検索" autocomplete="off"></div><div class="view-switch" role="group" aria-label="表示形式"><button id="gridView" aria-pressed="true" type="button" title="カード表示">▦</button><button id="listView" aria-pressed="false" type="button" title="リスト表示">☰</button></div></div>
@@ -37,7 +33,7 @@
 </main>
 <footer><p>資料出典：<a href="https://www.env.go.jp/park/amami/data/atlas.html" target="_blank" rel="noopener noreferrer">環境省「奄美群島国立公園自然環境アトラス2023」</a>（2026年12月25日取得）をもとに Ino-U が閲覧用にWebP変換。</p><p>個人用閲覧アプリ・非公式。環境省の公式サイトではありません。元の図表・出典表示を保持した軽量版です。背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a>。区域や分布は刊行時点の情報であり、最新の規制・状況は公式資料で確認してください。</p></footer>
 <dialog id="viewer" class="viewer">
-  <header class="viewer-header"><button class="iconbtn" id="closeViewer" aria-label="閲覧画面を閉じる">×</button><div class="viewer-title"><small id="viewerNumber"></small><h2 id="viewerTitle"></h2></div><button class="iconbtn" id="viewerFav" aria-label="お気に入り" aria-pressed="false">☆</button></header>
+  <header class="viewer-header"><button class="iconbtn" id="closeViewer" aria-label="閲覧画面を閉じる">×</button><div class="viewer-title"><small id="viewerNumber"></small><h2 id="viewerTitle"></h2></div></header>
   <div class="viewer-actions"><div class="zoom" id="zoomTools"><button class="smallbtn" id="zoomOut" aria-label="縮小">−</button><button class="smallbtn fit" id="fitZoom">全体</button><output id="zoomValue">100%</output><button class="smallbtn" id="zoomIn" aria-label="拡大">＋</button></div><div class="pagecontrols" id="pageControls" hidden><button class="smallbtn" id="prevPage" aria-label="前のページ">‹</button><span id="pageCounter">1 / 1</span><button class="smallbtn" id="nextPage" aria-label="次のページ">›</button></div><a id="viewerSource" class="source-btn" target="_blank" rel="noopener noreferrer">原本PDF</a><button id="lookupToggle" class="smallbtn lookup-toggle" type="button" aria-pressed="true" hidden>📍 地点参照</button></div>
   <div id="lookupHint" hidden>地図上をタップすると、凡例の地質名・年代を表示します（参考）</div>
   <div id="canvasArea" class="canvas-area" tabindex="0" aria-label="地図閲覧領域">
@@ -49,7 +45,8 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/maps/manifest.js" defer></script>
-<script src="./assets/lookups/map04.js?v=1.2" defer></script>
-<script src="./app.js?v=1.2" defer></script>
+<script src="./assets/lookups/map04.js?v=1.3" defer></script>
+<script src="./assets/lookups/map09.js?v=1.3" defer></script>
+<script src="./app.js?v=1.3" defer></script>
 </body>
 </html>

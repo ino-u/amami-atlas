@@ -30,3 +30,8 @@ dialog{border:0;border-radius:16px;color:var(--ink);background:#fff;box-shadow:0
 #lookupResults p{margin:7px 0;color:#50645b;font-size:.78rem}
 #lookupPopup small{color:#687a70;font-size:.68rem;display:block;border-top:1px solid #e1e8e2;padding-top:5px}
 @media(max-width:760px){#lookupHint{padding:5px 10px}#lookupPopup{width:min(245px,calc(100vw - 18px));padding:8px 10px}}
+
+/* Discoverable card badge; no favorites controls. */
+.lookup-badge{display:inline-flex;align-items:center;gap:4px;color:#25554a;background:#e3f0e8;border:1px solid #c2dacb;font-weight:700;font-size:.72rem;line-height:1.3;border-radius:999px;padding:4px 8px;margin-top:7px;white-space:nowrap}
+.cards.list .card-footer{padding-right:15px}
+@media(max-width:760px){.cards.list .card-footer{padding-right:9px}.lookup-badge{font-size:.66rem;padding:3px 6px}}
