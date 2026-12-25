@@ -1,9 +1,13 @@
-const CACHE='amami-atlas-shell-v1';
-const ASSETS=['./','./index.html','./style.css','./app.js'];
+const CACHE='amami-atlas-shell-v1.1';
+const ASSETS=['./','./index.html','./style.css?v=1.1','./app.js?v=1.1','./assets/maps/manifest.json','./assets/maps/manifest.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('amami-atlas-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
- const url=new URL(event.request.url);
- if(event.request.method!=='GET'||url.origin!==self.location.origin||!ASSETS.some(a=>new URL(a,self.registration.scope).pathname===url.pathname))return;
- event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy))}return response},()=>caches.match(event.request).then(response=>response||Response.error())));
+ const url=new URL(event.request.url),scope=new URL(self.registration.scope);
+ if(event.request.method!=='GET'||url.origin!==scope.origin)return;
+ const mapAsset=url.pathname.startsWith(scope.pathname+'assets/maps/')&&url.pathname.endsWith('.webp');
+ const shell=ASSETS.some(a=>new URL(a,scope).pathname===url.pathname);
+ if(!mapAsset&&!shell)return;
+ const get=()=>fetch(event.request).then(async response=>{if(response.ok){const cache=await caches.open(CACHE);try{await cache.put(event.request,response.clone())}catch{}}return response});
+ event.respondWith(mapAsset?caches.open(CACHE).then(cache=>cache.match(event.request)).then(hit=>hit||get()):get().catch(()=>caches.match(event.request).then(response=>response||Response.error())));
 });

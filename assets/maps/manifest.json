@@ -1,0 +1,392 @@
+[
+  {
+    "id": 1,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas04.pdf",
+    "sourceBytes": 8269086,
+    "sourceSha256": "c610b409e699adb5e6c9ade560bf67c965f729cd3fab16b6ef0957f3e8a1a633",
+    "thumbnail": "./assets/maps/map01-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map01-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1172148
+      }
+    ],
+    "bytes": 1172148
+  },
+  {
+    "id": 2,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas05.pdf",
+    "sourceBytes": 3798259,
+    "sourceSha256": "94235e7d7f5abac0fbfd107fc55f5354f0594c590008563f8c1836c196383170",
+    "thumbnail": "./assets/maps/map02-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map02-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1046518
+      }
+    ],
+    "bytes": 1046518
+  },
+  {
+    "id": 3,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas06.pdf",
+    "sourceBytes": 7156417,
+    "sourceSha256": "bf01baaf03def114543cbda8c88de6280565c21add4d02e2abf1347c0b231f60",
+    "thumbnail": "./assets/maps/map03-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map03-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 871246
+      }
+    ],
+    "bytes": 871246
+  },
+  {
+    "id": 4,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas07.pdf",
+    "sourceBytes": 7903531,
+    "sourceSha256": "d4a5c520ff54b5f3bbaa767557d86e80047abe45ee95920f8d2a24379e6391d6",
+    "thumbnail": "./assets/maps/map04-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map04-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1105424
+      }
+    ],
+    "bytes": 1105424
+  },
+  {
+    "id": 5,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas08.pdf",
+    "sourceBytes": 7206527,
+    "sourceSha256": "8058df52c7b454dd82b12ac26b44a6f5e7b02a51f410821c5d37919aeb2905e8",
+    "thumbnail": "./assets/maps/map05-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map05-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 955636
+      }
+    ],
+    "bytes": 955636
+  },
+  {
+    "id": 6,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas09.pdf",
+    "sourceBytes": 7769739,
+    "sourceSha256": "ec66581189724c0a3fca2ea2debe077ab022229e06987ec67a96333b9bd39d0f",
+    "thumbnail": "./assets/maps/map06-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map06-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1053550
+      }
+    ],
+    "bytes": 1053550
+  },
+  {
+    "id": 7,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas10.pdf",
+    "sourceBytes": 7962871,
+    "sourceSha256": "a078d680edf907a0d4a8078086e6b4e1f0bd68e5a7b4e4b53fc9e7a42e4a6e37",
+    "thumbnail": "./assets/maps/map07-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map07-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 914272
+      }
+    ],
+    "bytes": 914272
+  },
+  {
+    "id": 8,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas11.pdf",
+    "sourceBytes": 9622678,
+    "sourceSha256": "208baf6145a87a1305ac6b93292bb0f94f5bcf2d4c39bd32f586530d1a9bd574",
+    "thumbnail": "./assets/maps/map08-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map08-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1263762
+      }
+    ],
+    "bytes": 1263762
+  },
+  {
+    "id": 9,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas12.pdf",
+    "sourceBytes": 13581977,
+    "sourceSha256": "4bc176fc87e7bab583a42b14163be431a946a22f614734b6ccb940ce875996f4",
+    "thumbnail": "./assets/maps/map09-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map09-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1361098
+      }
+    ],
+    "bytes": 1361098
+  },
+  {
+    "id": 10,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas13.pdf",
+    "sourceBytes": 15328259,
+    "sourceSha256": "e9058adede7501c75a7db69b7815594e3d4464705c8573f986c9ffcdfd3fc5eb",
+    "thumbnail": "./assets/maps/map10-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map10-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 997494
+      },
+      {
+        "url": "./assets/maps/map10-2.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1395756
+      }
+    ],
+    "bytes": 2393250
+  },
+  {
+    "id": 11,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas14.pdf",
+    "sourceBytes": 7682846,
+    "sourceSha256": "7646e4c6255ba4bc0468917ac2f022bb13a6069d10d3c520fad225ac49c96b47",
+    "thumbnail": "./assets/maps/map11-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map11-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 972806
+      }
+    ],
+    "bytes": 972806
+  },
+  {
+    "id": 12,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas15.pdf",
+    "sourceBytes": 7009249,
+    "sourceSha256": "c32b21bc7c7869da0cc4ca0da0d9e5c6b4cef69612aad6808bcc307d3b533aa1",
+    "thumbnail": "./assets/maps/map12-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map12-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 872346
+      }
+    ],
+    "bytes": 872346
+  },
+  {
+    "id": 13,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas16.pdf",
+    "sourceBytes": 4708245,
+    "sourceSha256": "ca6f387016c5e13e798f7e381da3f8a68049aace9ff0ba58083a45ce9b0fe471",
+    "thumbnail": "./assets/maps/map13-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map13-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1082268
+      }
+    ],
+    "bytes": 1082268
+  },
+  {
+    "id": 14,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas17.pdf",
+    "sourceBytes": 3923319,
+    "sourceSha256": "76fde5efab68288d6356ef3b342810f45a6c44e82f8e9935804a02f99c31d26d",
+    "thumbnail": "./assets/maps/map14-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map14-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1085286
+      }
+    ],
+    "bytes": 1085286
+  },
+  {
+    "id": 15,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas18.pdf",
+    "sourceBytes": 1515973,
+    "sourceSha256": "f425f650094fd6318cb2adf9d67e637c2661c6da708c22f93a6c72b9660958cd",
+    "thumbnail": "./assets/maps/map15-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map15-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 616224
+      }
+    ],
+    "bytes": 616224
+  },
+  {
+    "id": 16,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas19.pdf",
+    "sourceBytes": 9806040,
+    "sourceSha256": "d6ac4cccca8f101e2f9096a782af920986aaabcec341ac6cf9a18acd582fe73a",
+    "thumbnail": "./assets/maps/map16-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map16-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1416948
+      }
+    ],
+    "bytes": 1416948
+  },
+  {
+    "id": 17,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas20.pdf",
+    "sourceBytes": 7965346,
+    "sourceSha256": "d06120d97e744187533a8d417b2c109ffb329c78b612708fa85ca36a835259d1",
+    "thumbnail": "./assets/maps/map17-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map17-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1165480
+      }
+    ],
+    "bytes": 1165480
+  },
+  {
+    "id": 18,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas21.pdf",
+    "sourceBytes": 7612310,
+    "sourceSha256": "a607c06345d1666c371eb0f8c683ac1b0227dd71d5b6c9a0a06140d52bc4a9b0",
+    "thumbnail": "./assets/maps/map18-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map18-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1028346
+      }
+    ],
+    "bytes": 1028346
+  },
+  {
+    "id": 19,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas22.pdf",
+    "sourceBytes": 7383521,
+    "sourceSha256": "da3f42169f6bf44e22fa627aef520f06e4c4af267c292d6d463d6795f1dcd131",
+    "thumbnail": "./assets/maps/map19-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map19-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1098794
+      }
+    ],
+    "bytes": 1098794
+  },
+  {
+    "id": 20,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas23.pdf",
+    "sourceBytes": 2741652,
+    "sourceSha256": "8df2ced7ee4f88b82ec04a10758a680419c87718f0b49692874a1ae5b301d900",
+    "thumbnail": "./assets/maps/map20-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map20-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 968064
+      }
+    ],
+    "bytes": 968064
+  },
+  {
+    "id": 21,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas24.pdf",
+    "sourceBytes": 2837259,
+    "sourceSha256": "774eb81641ca4f02a259b671ff9fa834f95c509bc7263180c9a2864ac3193a72",
+    "thumbnail": "./assets/maps/map21-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map21-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1114654
+      }
+    ],
+    "bytes": 1114654
+  },
+  {
+    "id": 22,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas25.pdf",
+    "sourceBytes": 2598545,
+    "sourceSha256": "21eeb641bc7fb4f835a1c41c717cd4be3b7670bbc2b8554c49105a2f132bc6ab",
+    "thumbnail": "./assets/maps/map22-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map22-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1073198
+      }
+    ],
+    "bytes": 1073198
+  },
+  {
+    "id": 23,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas26.pdf",
+    "sourceBytes": 5482414,
+    "sourceSha256": "092dd54cc4d94310aa12cb46e0f935a299e76d537adbdd5ab1a472269ad05f93",
+    "thumbnail": "./assets/maps/map23-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map23-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1391520
+      }
+    ],
+    "bytes": 1391520
+  },
+  {
+    "id": 24,
+    "source": "https://www.env.go.jp/park/amami/data/pdf/atlas27.pdf",
+    "sourceBytes": 8681068,
+    "sourceSha256": "5193fde8e9c8ce1479d7256341a53a37cdd5f2f6a11cd0a0370b06574bb3cb01",
+    "thumbnail": "./assets/maps/map24-thumb.webp",
+    "pages": [
+      {
+        "url": "./assets/maps/map24-1.webp",
+        "width": 4200,
+        "height": 2100,
+        "bytes": 1434060
+      }
+    ],
+    "bytes": 1434060
+  }
+]
