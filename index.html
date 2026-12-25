@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#163f39">
 <title>AMAMI ATLAS | 奄美の自然環境アトラス</title>
 <meta name="description" content="奄美群島の自然環境資料を探す個人用デジタルアトラス。">
-<link rel="stylesheet" href="./style.css?v=1.3">
+<link rel="stylesheet" href="./style.css?v=1.4">
 </head>
 <body>
 <header class="topbar">
@@ -17,7 +17,7 @@
 </header>
 <main id="catalog">
   <section class="intro">
-    <div><p class="eyebrow">自然環境アトラス 2023 · v1.3</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
+    <div><p class="eyebrow">自然環境アトラス 2023 · v1.4</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
   </section>
   <div class="shell">
     <aside class="sidebar" aria-label="資料の分類">
@@ -38,15 +38,15 @@
   <div id="lookupHint" hidden>地図上をタップすると、凡例の地質名・年代を表示します（参考）</div>
   <div id="canvasArea" class="canvas-area" tabindex="0" aria-label="地図閲覧領域">
     <div id="imageStage" hidden><div id="mapFrame"><img id="mapImage" alt=""><span id="lookupPin" hidden aria-hidden="true"></span></div></div>
-    <div class="unloaded" id="unloaded"><div class="unloaded-icon" aria-hidden="true">▤</div><h3>軽量画像を表示できません</h3><p>接続を確認して再度開くか、原本PDFを閲覧してください。</p><a id="unloadedSource" target="_blank" rel="noopener noreferrer">原本PDFを開く</a><p id="fetchNote" class="note" aria-live="polite"></p></div>
+    <div class="unloaded" id="unloaded"><div class="unloaded-icon" aria-hidden="true">▤</div><h3>地図を表示できません</h3><p>接続を確認して再度開くか、原本PDFを閲覧してください。</p><a id="unloadedSource" target="_blank" rel="noopener noreferrer">原本PDFを開く</a></div>
   </div>
-  <div class="viewer-footer"><button class="smallbtn" id="prevMap">‹ 前の資料</button><span id="viewerMeta"></span><button class="smallbtn" id="nextMap">次の資料 ›</button></div>
+  <div class="viewer-footer"><button class="smallbtn" id="prevMap">‹ 前の資料</button><button class="smallbtn" id="nextMap">次の資料 ›</button></div>
 <div id="lookupPopup" hidden role="status" aria-live="polite"><div class="lookup-heading"><strong id="lookupResultTitle">地質（参考）</strong><button id="lookupClose" type="button" aria-label="地点参照を閉じる">×</button></div><div id="lookupResults"></div><small>アトラス2023の凡例に基づく参考情報</small></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/maps/manifest.js" defer></script>
-<script src="./assets/lookups/map04.js?v=1.3" defer></script>
-<script src="./assets/lookups/map09.js?v=1.3" defer></script>
-<script src="./app.js?v=1.3" defer></script>
+<script src="./assets/lookups/map04.js?v=1.4" defer></script>
+<script src="./assets/lookups/map09.js?v=1.4" defer></script>
+<script src="./app.js?v=1.4" defer></script>
 </body>
 </html>
