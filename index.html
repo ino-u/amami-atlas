@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#163f39">
 <title>AMAMI ATLAS | 奄美の自然環境アトラス</title>
 <meta name="description" content="奄美群島の自然環境資料を探す個人用デジタルアトラス。">
-<link rel="stylesheet" href="./style.css?v=1.1">
+<link rel="stylesheet" href="./style.css?v=1.2">
 </head>
 <body>
 <header class="topbar">
@@ -17,16 +17,14 @@
 </header>
 <main id="catalog">
   <section class="intro">
-    <div><p class="eyebrow">自然環境アトラス 2023 · v1.1</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。資料の取り込みは不要です。</p></div>
-    <button class="button light" id="importAll" type="button"><span aria-hidden="true">＋</span> 資料を取り込む</button>
+    <div><p class="eyebrow">自然環境アトラス 2023 · v1.2</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
   </section>
   <div class="shell">
     <aside class="sidebar" aria-label="資料の分類">
       <div class="sideheading">テーマ</div><div id="filters" class="filters"></div>
       <div class="library-status">
         <span>閲覧できる資料</span><strong id="savedCount">0 / 24</strong>
-        <div class="progress"><div id="progressFill"></div></div><p id="sizeLabel">未取り込み</p>
-        <details><summary>任意の端末保存について</summary><p>公開された軽量画像はそのまま閲覧できます。別途PDF・WebP画像を取り込むと、このブラウザ内に保存されます。</p><p>端末に保存した画像だけは他の端末に引き継がれません。</p></details>
+        <div class="progress"><div id="progressFill"></div></div><p id="sizeLabel">読み込み中</p>
       </div>
     </aside>
     <section class="content" aria-label="地図資料一覧">
@@ -40,26 +38,18 @@
 <footer><p>資料出典：<a href="https://www.env.go.jp/park/amami/data/atlas.html" target="_blank" rel="noopener noreferrer">環境省「奄美群島国立公園自然環境アトラス2023」</a>（2026年12月25日取得）をもとに Ino-U が閲覧用にWebP変換。</p><p>個人用閲覧アプリ・非公式。環境省の公式サイトではありません。元の図表・出典表示を保持した軽量版です。背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a>。区域や分布は刊行時点の情報であり、最新の規制・状況は公式資料で確認してください。</p></footer>
 <dialog id="viewer" class="viewer">
   <header class="viewer-header"><button class="iconbtn" id="closeViewer" aria-label="閲覧画面を閉じる">×</button><div class="viewer-title"><small id="viewerNumber"></small><h2 id="viewerTitle"></h2></div><button class="iconbtn" id="viewerFav" aria-label="お気に入り" aria-pressed="false">☆</button></header>
-  <div class="viewer-actions"><div class="zoom" id="zoomTools"><button class="smallbtn" id="zoomOut" aria-label="縮小">−</button><button class="smallbtn fit" id="fitZoom">全体</button><output id="zoomValue">100%</output><button class="smallbtn" id="zoomIn" aria-label="拡大">＋</button></div><div class="pagecontrols" id="pageControls" hidden><button class="smallbtn" id="prevPage" aria-label="前のページ">‹</button><span id="pageCounter">1 / 1</span><button class="smallbtn" id="nextPage" aria-label="次のページ">›</button></div><a id="viewerSource" class="source-btn" target="_blank" rel="noopener noreferrer">原本PDF</a><button id="viewerImport" class="smallbtn import" type="button">取り込み</button></div>
+  <div class="viewer-actions"><div class="zoom" id="zoomTools"><button class="smallbtn" id="zoomOut" aria-label="縮小">−</button><button class="smallbtn fit" id="fitZoom">全体</button><output id="zoomValue">100%</output><button class="smallbtn" id="zoomIn" aria-label="拡大">＋</button></div><div class="pagecontrols" id="pageControls" hidden><button class="smallbtn" id="prevPage" aria-label="前のページ">‹</button><span id="pageCounter">1 / 1</span><button class="smallbtn" id="nextPage" aria-label="次のページ">›</button></div><a id="viewerSource" class="source-btn" target="_blank" rel="noopener noreferrer">原本PDF</a><button id="lookupToggle" class="smallbtn lookup-toggle" type="button" aria-pressed="true" hidden>📍 地点参照</button></div>
+  <div id="lookupHint" hidden>地図上をタップすると、凡例の地質名・年代を表示します（参考）</div>
   <div id="canvasArea" class="canvas-area" tabindex="0" aria-label="地図閲覧領域">
-    <div id="imageStage" hidden><img id="mapImage" alt=""></div>
-    <div class="unloaded" id="unloaded"><div class="unloaded-icon" aria-hidden="true">▤</div><h3>軽量画像を表示できません</h3><p>原本PDFを開くか、保存済みPDF・WebPを任意で取り込んでください。</p><button id="viewerLoad" type="button" class="button primary">PDF・画像を選択</button><button id="tryFetch" class="button" type="button">環境省から直接取り込む</button><a id="unloadedSource" target="_blank" rel="noopener noreferrer">原本PDFを開く</a><p id="fetchNote" class="note" aria-live="polite"></p></div>
+    <div id="imageStage" hidden><div id="mapFrame"><img id="mapImage" alt=""><span id="lookupPin" hidden aria-hidden="true"></span></div></div>
+    <div class="unloaded" id="unloaded"><div class="unloaded-icon" aria-hidden="true">▤</div><h3>軽量画像を表示できません</h3><p>接続を確認して再度開くか、原本PDFを閲覧してください。</p><a id="unloadedSource" target="_blank" rel="noopener noreferrer">原本PDFを開く</a><p id="fetchNote" class="note" aria-live="polite"></p></div>
   </div>
-  <div class="viewer-footer"><button class="smallbtn" id="prevMap">‹ 前の資料</button><span id="viewerMeta"></span><button class="smallbtn" id="nextMap">次の資料 ›</button><button id="removeMap" class="textbtn" hidden>端末から削除</button></div>
+  <div class="viewer-footer"><button class="smallbtn" id="prevMap">‹ 前の資料</button><span id="viewerMeta"></span><button class="smallbtn" id="nextMap">次の資料 ›</button></div>
+<div id="lookupPopup" hidden role="status" aria-live="polite"><div class="lookup-heading"><strong id="lookupResultTitle">地質（参考）</strong><button id="lookupClose" type="button" aria-label="地点参照を閉じる">×</button></div><div id="lookupResults"></div><small>アトラス2023の凡例に基づく参考情報</small></div>
 </dialog>
-<dialog id="importDialog" class="import-dialog">
-  <div class="dialog-heading"><div><h2>資料を取り込む</h2><p>公式のPDFまたはWebP・JPEG・PNGに対応。</p></div><button class="iconbtn" id="closeImport" aria-label="閉じる">×</button></div>
-  <div id="importContext" class="import-context"></div>
-  <label class="dropzone" id="dropzone"><input id="fileInput" type="file" accept=".pdf,.webp,.jpg,.jpeg,.png,application/pdf,image/webp,image/jpeg,image/png" multiple><strong>クリックしてファイルを選択</strong><span>複数選択・ドラッグ＆ドロップ対応</span></label>
-  <div class="resolution"><label for="quality">画像の解像度</label><select id="quality"><option value="4200" selected>高精細（地図向け・長辺4200px）</option><option value="2800">軽量（スマホ向け・長辺2800px）</option><option value="5600">さらに高精細（長辺5600px）</option></select></div>
-  <p class="note">公式ファイル名 atlas04.pdf〜atlas27.pdf から資料番号を自動判定します。個別資料から取り込む場合はファイル名を問いません。</p>
-  <div id="importProgress" role="status" aria-live="polite" class="import-progress"></div>
-  <p class="note">PDF変換には初回のみインターネット接続が必要です。資料は端末内で処理し、このサイトへ送信しません。</p>
-  <button id="finishImport" class="button primary" type="button">閉じる</button>
-</dialog>
-<dialog id="assignDialog" class="assign-dialog"><h2>資料を指定</h2><p id="assignName"></p><label for="assignSelect">このファイルの資料番号</label><select id="assignSelect"></select><div class="dialog-buttons"><button id="skipAssign" class="button">スキップ</button><button id="confirmAssign" class="button primary">取り込む</button></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/maps/manifest.js" defer></script>
-<script src="./app.js?v=1.1" defer></script>
+<script src="./assets/lookups/map04.js?v=1.2" defer></script>
+<script src="./app.js?v=1.2" defer></script>
 </body>
 </html>
