@@ -247,6 +247,8 @@ function shuffleFacts(cycle){
  let seed=(Math.imul(cycle,0x9e3779b1)^0x85ebca6b)>>>0;
  const random=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
  for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ // Keep the two dates already announced for the initial release when expanding to 100.
+ if(cycle===0&&order.length===100){for(const [i,fact] of [[0,8],[1,9]]){const j=order.indexOf(fact);[order[i],order[j]]=[order[j],order[i]]}}
  return order;
 }
 function dailyFactForDay(day){
