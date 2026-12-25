@@ -77,15 +77,37 @@ function showViewer(){
  im.src=page.url;
 }
 function fitWidth(){const area=$('canvasArea'),image=$('mapImage');const padding=innerWidth<=760?10:26;return Math.min(image.naturalWidth,Math.max(1,area.clientWidth-padding),Math.max(1,area.clientHeight-padding)*image.naturalWidth/Math.max(1,image.naturalHeight))}
-function applyZoom(reset=false){const im=$('mapImage'),area=$('canvasArea');if(!im.naturalWidth)return;const x=(area.scrollLeft+area.clientWidth/2)/Math.max(1,area.scrollWidth),y=(area.scrollTop+area.clientHeight/2)/Math.max(1,area.scrollHeight);const base=fitWidth();im.style.width=Math.max(1,Math.round(base*zoom))+'px';im.style.height='auto';$('zoomValue').textContent=Math.round(base*zoom/im.naturalWidth*100)+'%';$('imageStage').style.width=Math.max(area.clientWidth,base*zoom+(innerWidth<=760?10:26))+'px';$('canvasArea').classList.toggle('can-pan',area.scrollWidth>area.clientWidth||area.scrollHeight>area.clientHeight);if(reset){area.scrollTo(0,0)}else{area.scrollLeft=x*area.scrollWidth-area.clientWidth/2;area.scrollTop=y*area.scrollHeight-area.clientHeight/2}positionLookup()}
-function setZoom(v){zoom=Math.max(.6,Math.min(12,v));fit=false;applyZoom()}
+// Keep the map coordinate under the user's finger/cursor fixed while zooming.
+function zoomAnchor(clientX,clientY){
+ const im=$('mapImage').getBoundingClientRect(),a=$('canvasArea').getBoundingClientRect();
+ const x=clientX??(a.left+a.width/2),y=clientY??(a.top+a.height/2);
+ return {x:Math.max(0,Math.min(1,(x-im.left)/Math.max(1,im.width))),y:Math.max(0,Math.min(1,(y-im.top)/Math.max(1,im.height))),clientX:x,clientY:y};
+}
+const MAX_NATIVE_SCALE=5;
+function maxZoom(){const n=$('mapImage').naturalWidth;const base=fitWidth();return n&&base?Math.max(1,MAX_NATIVE_SCALE*n/base):12}
+function applyZoom(reset=false,anchor=null){
+ const im=$('mapImage'),area=$('canvasArea');if(!im.naturalWidth)return;
+ const point=reset?null:(anchor||zoomAnchor());
+ const base=fitWidth(),width=Math.max(1,Math.min(im.naturalWidth*MAX_NATIVE_SCALE,Math.round(base*zoom)));
+ zoom=width/base;im.style.width=width+'px';im.style.height='auto';
+ $('zoomValue').textContent=Math.round(width/im.naturalWidth*100)+'%';
+ $('imageStage').style.width=Math.max(area.clientWidth,width+(innerWidth<=760?10:26))+'px';
+ area.classList.toggle('can-pan',area.scrollWidth>area.clientWidth||area.scrollHeight>area.clientHeight);
+ if(reset)area.scrollTo(0,0);
+ else if(point){const r=im.getBoundingClientRect();area.scrollLeft+=r.left+r.width*point.x-point.clientX;area.scrollTop+=r.top+r.height*point.y-point.clientY}
+ positionLookup();
+ $('zoomIn').disabled=width>=im.naturalWidth*MAX_NATIVE_SCALE;
+ $('zoomOut').disabled=width<=Math.max(1,Math.round(base*.6));
+}
+function setZoom(v,anchor=null){zoom=Math.max(.6,Math.min(maxZoom(),v));fit=false;applyZoom(false,anchor)}
 $('zoomIn').onclick=()=>setZoom(zoom*1.4);$('zoomOut').onclick=()=>setZoom(zoom/1.4);$('fitZoom').onclick=()=>{zoom=1;fit=true;applyZoom(true)};$('prevMap').onclick=()=>openViewer(activeId-1);$('nextMap').onclick=()=>openViewer(activeId+1);$('prevPage').onclick=()=>{activePage--;zoom=1;fit=true;showViewer()};$('nextPage').onclick=()=>{activePage++;zoom=1;fit=true;showViewer()};window.addEventListener('resize',()=>{if($('viewer').open&&availableRecord(activeId))applyZoom(fit)});
 let drag=null;const area=$('canvasArea');area.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!availableRecord(activeId)||!area.classList.contains('can-pan'))return;drag={x:e.clientX,y:e.clientY,left:area.scrollLeft,top:area.scrollTop};area.setPointerCapture(e.pointerId);area.classList.add('dragging');e.preventDefault()});area.addEventListener('pointermove',e=>{if(drag){area.scrollLeft=drag.left+drag.x-e.clientX;area.scrollTop=drag.top+drag.y-e.clientY}});for(const event of ['pointerup','pointercancel','lostpointercapture'])area.addEventListener(event,()=>{drag=null;area.classList.remove('dragging')});
-area.addEventListener('wheel',e=>{if(e.ctrlKey&&availableRecord(activeId)){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.18:1/1.18))}},{passive:false});
+area.addEventListener('wheel',e=>{if(e.ctrlKey&&availableRecord(activeId)){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.18:1/1.18),zoomAnchor(e.clientX,e.clientY))}},{passive:false});
 let pinch=null;
 const distance=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
-area.addEventListener('touchstart',e=>{if(e.touches.length===2&&availableRecord(activeId)){pinch={distance:distance(e.touches),zoom};e.preventDefault();}},{passive:false});
-area.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();setZoom(pinch.zoom*distance(e.touches)/Math.max(1,pinch.distance));}},{passive:false});
+const midpoint=ts=>({clientX:(ts[0].clientX+ts[1].clientX)/2,clientY:(ts[0].clientY+ts[1].clientY)/2});
+area.addEventListener('touchstart',e=>{if(e.touches.length===2&&availableRecord(activeId)){const m=midpoint(e.touches);pinch={distance:distance(e.touches),zoom,anchor:zoomAnchor(m.clientX,m.clientY)};e.preventDefault();}},{passive:false});
+area.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();setZoom(pinch.zoom*distance(e.touches)/Math.max(1,pinch.distance),{...pinch.anchor,...midpoint(e.touches)});}},{passive:false});
 for(const ev of ['touchend','touchcancel'])area.addEventListener(ev,()=>{pinch=null});
 $('viewer').addEventListener('keydown' ,e=>{if(e.key==='+'||e.key==='='){e.preventDefault();setZoom(zoom*1.4)}if(e.key==='-'){e.preventDefault();setZoom(zoom/1.4)}});
 // Each supported map has a lossless indexed mask aligned to its bundled
@@ -157,7 +179,7 @@ function positionLookup(){
  const pw=pop.offsetWidth,ph=pop.offsetHeight;
  let left=x+12;if(left+pw>ar.right-8)left=x-pw-12;
  if(left<ar.left+8)left=Math.max(ar.left+8,Math.min(x-pw/2,ar.right-pw-8));
- let top=y-ph-12;if(top<ar.top+5)top=y+14;
+ let top=y-ph-36;if(top<ar.top+5)top=y+14;
  if(top+ph>ar.bottom-5)top=Math.max(ar.top+5,ar.bottom-ph-5);
  pop.style.left=left+'px';pop.style.top=top+'px';
 }

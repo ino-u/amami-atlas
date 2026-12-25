@@ -17,8 +17,8 @@ dialog{border:0;border-radius:16px;color:var(--ink);background:#fff;box-shadow:0
 .lookup-toggle[aria-pressed="true"]{background:#16473d;color:white;border-color:#16473d}
 .canvas-area.lookup-active{cursor:crosshair}
 .canvas-area.lookup-active.dragging{cursor:grabbing}
-#lookupPin{position:absolute;pointer-events:none;z-index:2;transform:translate(-50%,-100%);width:22px;height:28px;background:#bd3b38;border:2px solid white;border-radius:55% 55% 55% 55%;box-shadow:0 1px 5px #0005;clip-path:polygon(0 0,100% 0,100% 66%,50% 100%,0 66%)}
-#lookupPin:after{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;background:white;border-radius:50%}
+#lookupPin{position:absolute;pointer-events:none;z-index:2;transform:translate(-50%,-100%);width:22px;height:29.3333px;overflow:visible;filter:drop-shadow(0 1px 1px #47101088)}
+#lookupPin svg{display:block;width:100%;height:100%;overflow:visible}
 #lookupPopup{position:fixed;z-index:5;width:min(295px,calc(100vw - 24px));background:white;color:#19362e;border:1px solid #bed0c5;border-radius:12px;box-shadow:0 5px 22px #102b2250;padding:10px 12px;line-height:1.4;font-size:.83rem;overflow:auto;max-height:calc(100dvh - 160px)}
 .lookup-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#345b4d}
 #lookupClose{border:0;background:transparent;cursor:pointer;font-size:1.4rem;color:#345b4d;line-height:1;padding:0 4px}
