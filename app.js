@@ -236,4 +236,44 @@ area.addEventListener('pointercancel',e=>{lookupPointers.delete(e.pointerId);loo
 area.addEventListener('touchstart',e=>{if(e.touches.length>1)lookupTap=null;},{passive:true});
 window.addEventListener('pointerup',e=>{lookupPointers.delete(e.pointerId);if(lookupTap?.id===e.pointerId)lookupTap=null});
 
-(async()=>{await loadBundled();render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+// Rotate a curated, source-linked fact once per Japanese calendar day.
+// A seeded shuffle means every device sees the same choice for that day;
+// the full set is used before any item repeats, without a server or timer job.
+const dailyFacts=(window.AMAMI_DAILY_FACTS||[]).filter(f=>Number.isInteger(f.map)&&maps.some(m=>m.id===f.map)&&f.title&&f.text);
+const DAY_MS=86400000,JST_OFFSET=9*60*60*1000;
+function jstDay(ms=Date.now()){return Math.floor((ms+JST_OFFSET)/DAY_MS)}
+function shuffleFacts(cycle){
+ const order=dailyFacts.map((_,i)=>i);
+ let seed=(Math.imul(cycle,0x9e3779b1)^0x85ebca6b)>>>0;
+ const random=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ return order;
+}
+function dailyFactForDay(day){
+ const n=dailyFacts.length;if(!n)return null;
+ const slot=day-Math.floor(Date.UTC(2026,11,25)/DAY_MS);
+ const cycle=Math.floor(slot/n),index=((slot%n)+n)%n;
+ const order=shuffleFacts(cycle);
+ // The previous cycle's last element never changes when its first two are swapped.
+ if(n>2&&order[0]===shuffleFacts(cycle-1)[n-1])[order[0],order[1]]=[order[1],order[0]];
+ return dailyFacts[order[index]];
+}
+let dailyTimer=null,dailyShownDay=null;
+function refreshDailyFact(){
+ if(!dailyFacts.length)return;
+ const now=Date.now(),day=jstDay(now),fact=dailyFactForDay(day);
+ if(day!==dailyShownDay&&fact){
+  const map=maps.find(m=>m.id===fact.map);
+  $('dailyTitle').textContent=fact.title;$('dailyText').textContent=fact.text;
+  $('dailyDate').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric'}).format(now);
+  $('dailyDate').dateTime=new Date(day*DAY_MS).toISOString().slice(0,10);
+  $('dailySource').textContent='出典：Map '+map.id+' '+map.title;
+  $('dailyMap').setAttribute('aria-label','出典のMap '+map.id+' '+map.title+' を閲覧');
+  $('dailyMap').onclick=()=>openViewer(map.id);
+  $('dailyFact').hidden=false;dailyShownDay=day;
+ }
+ clearTimeout(dailyTimer);
+ dailyTimer=setTimeout(refreshDailyFact,Math.max(500,(day+1)*DAY_MS-JST_OFFSET-now+100));
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDailyFact()});
+(async()=>{await loadBundled();render();refreshDailyFact();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})})();

@@ -7,7 +7,7 @@
 <title>AMAMI ATLAS | 奄美の自然環境アトラス</title>
 <meta name="description" content="奄美群島国立公園自然環境アトラス2023の非公式Web版。地形・地質・植生など24テーマの地図を閲覧できます。">
 <link rel="canonical" href="https://ino-u.github.io/amami-atlas/">
-<link rel="stylesheet" href="./style.css?v=1.7">
+<link rel="stylesheet" href="./style.css?v=1.8">
 </head>
 <body>
 <header class="topbar">
@@ -16,7 +16,14 @@
 </header>
 <main id="catalog">
   <section class="intro">
-    <div><p class="eyebrow">自然環境アトラス2023｜非公式Web軽量版 · v1.7</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
+    <div><p class="eyebrow">自然環境アトラス2023｜非公式Web軽量版 · v1.8</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
+  </section>
+  <section class="daily-wrap" id="dailyFact" aria-labelledby="dailyHeading" hidden>
+    <div class="daily-card">
+      <div class="daily-kicker"><h2 id="dailyHeading"><span aria-hidden="true">✦</span> 今日の小ネタ</h2><time id="dailyDate"></time></div>
+      <div class="daily-content"><h3 id="dailyTitle"></h3><p id="dailyText"></p></div>
+      <div class="daily-source"><button type="button" id="dailyMap"><span id="dailySource"></span><span class="daily-arrow" aria-hidden="true"> →</span></button></div>
+    </div>
   </section>
   <div class="shell">
     <aside class="sidebar" aria-label="資料の分類">
@@ -44,9 +51,10 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/maps/manifest.js" defer></script>
-<script src="./assets/lookups/map04.js?v=1.7" defer></script>
-<script src="./assets/lookups/map05.js?v=1.7" defer></script>
-<script src="./assets/lookups/map09.js?v=1.7" defer></script>
-<script src="./app.js?v=1.7" defer></script>
+<script src="./assets/lookups/map04.js?v=1.8" defer></script>
+<script src="./assets/lookups/map05.js?v=1.8" defer></script>
+<script src="./assets/lookups/map09.js?v=1.8" defer></script>
+<script src="./daily-facts.js?v=1.8" defer></script>
+<script src="./app.js?v=1.8" defer></script>
 </body>
 </html>
