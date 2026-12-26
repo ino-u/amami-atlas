@@ -7,7 +7,7 @@
 <title>AMAMI ATLAS | 奄美の自然環境アトラス</title>
 <meta name="description" content="奄美群島国立公園自然環境アトラス2023の非公式Web版。地形・地質・植生など24テーマの地図を閲覧できます。">
 <link rel="canonical" href="https://ino-u.github.io/amami-atlas/">
-<link rel="stylesheet" href="./style.css?v=1.9">
+<link rel="stylesheet" href="./style.css?v=1.10">
 </head>
 <body>
 <header class="topbar">
@@ -16,7 +16,7 @@
 </header>
 <main id="catalog">
   <section class="intro">
-    <div><p class="eyebrow">自然環境アトラス2023｜非公式Web軽量版 · v1.9</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
+    <div><p class="eyebrow">自然環境アトラス2023｜非公式Web軽量版 · v1.10</p><h1>奄美を、地図から知る。</h1><p class="lead">24のテーマから、島の地形・生きもの・暮らしを探す。</p></div>
   </section>
   <section class="daily-wrap" id="dailyFact" aria-labelledby="dailyHeading" hidden>
     <div class="daily-card">
@@ -43,7 +43,7 @@
   <div class="viewer-actions"><div class="zoom" id="zoomTools"><button class="smallbtn" id="zoomOut" aria-label="縮小">−</button><button class="smallbtn fit" id="fitZoom">全体</button><output id="zoomValue">100%</output><button class="smallbtn" id="zoomIn" aria-label="拡大">＋</button></div><div class="pagecontrols" id="pageControls" hidden><button class="smallbtn" id="prevPage" aria-label="前のページ">‹</button><span id="pageCounter">1 / 1</span><button class="smallbtn" id="nextPage" aria-label="次のページ">›</button></div><a id="viewerSource" class="source-btn" target="_blank" rel="noopener noreferrer">原本PDF</a><button id="lookupToggle" class="smallbtn lookup-toggle" type="button" aria-pressed="true" hidden>📍 地点参照</button></div>
   <div id="lookupHint" hidden>地図上をタップすると、凡例の地質名・年代を表示します（参考）</div>
   <div id="canvasArea" class="canvas-area" tabindex="0" aria-label="地図閲覧領域">
-    <div id="imageStage" hidden><div id="mapFrame"><img id="mapImage" alt=""><span id="lookupPin" hidden aria-hidden="true"><svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path fill="#c9272e" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 8.1 8.6 17.9 12 20 3.4-2.1 12-11.9 12-20C24 5.37 18.63 0 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span></div></div>
+    <div id="imageStage" hidden><div id="mapFrame"><img id="mapImage" alt=""><span id="lookupPin" hidden aria-hidden="true"><svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path fill="#c9272e" fill-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 8.1 8.6 17.9 12 20 3.4-2.1 12-11.10 12-20C24 5.37 18.63 0 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span></div></div>
     <div class="unloaded" id="unloaded"><div class="unloaded-icon" aria-hidden="true">▤</div><h3>地図を表示できません</h3><p>接続を確認して再度開くか、原本PDFを閲覧してください。</p><a id="unloadedSource" target="_blank" rel="noopener noreferrer">原本PDFを開く</a></div>
   </div>
   <div class="viewer-footer"><button class="smallbtn" id="prevMap">‹ 前の資料</button><button class="smallbtn" id="nextMap">次の資料 ›</button></div>
@@ -51,10 +51,11 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/maps/manifest.js" defer></script>
-<script src="./assets/lookups/map04.js?v=1.9" defer></script>
-<script src="./assets/lookups/map05.js?v=1.9" defer></script>
-<script src="./assets/lookups/map09.js?v=1.9" defer></script>
-<script src="./daily-facts.js?v=1.9" defer></script>
-<script src="./app.js?v=1.9" defer></script>
+<script src="./assets/lookups/map04.js?v=1.10" defer></script>
+<script src="./assets/lookups/map05.js?v=1.10" defer></script>
+<script src="./assets/lookups/map09.js?v=1.10" defer></script>
+<script src="./assets/lookups/map10.js?v=1.10" defer></script>
+<script src="./daily-facts.js?v=1.10" defer></script>
+<script src="./app.js?v=1.10" defer></script>
 </body>
 </html>

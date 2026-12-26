@@ -50,3 +50,12 @@ dialog{border:0;border-radius:16px;color:var(--ink);background:#fff;box-shadow:0
 .daily-source button:hover{color:#163f39;border-bottom-color:#163f39}
 .daily-arrow{white-space:nowrap;color:#64824c}
 @media(max-width:760px){.daily-wrap{padding:13px 14px 0}.daily-card{display:block;padding:11px 13px 10px;border-left-width:3px}.daily-content h3{font-size:.98rem;margin:5px 0 4px}.daily-content p{font-size:.83rem;line-height:1.55}.daily-source{margin:6px 0 0}.daily-source button{max-width:100%;font-size:.73rem}.daily-kicker time{font-size:.7rem}}
+
+/* Geoecology: four labelled fields in the same reference popup. */
+#lookupPopup.lookup-composite{width:min(335px,calc(100vw - 24px))}
+.lookup-composite .lookup-result>div{min-width:0;flex:1}
+.lookup-fields{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:4px 8px;margin:8px 0 2px;font-size:.75rem;line-height:1.45}
+.lookup-fields dt{font-weight:700;color:#345b4d}
+.lookup-fields dd{margin:0;overflow-wrap:anywhere;color:#243e33}
+.lookup-composite .lookup-result+.lookup-result{border-top:1px solid #e1e8e2;padding-top:8px}
+@media(max-width:760px){#lookupPopup.lookup-composite{width:min(295px,calc(100vw - 18px))}}

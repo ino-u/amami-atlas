@@ -1,5 +1,5 @@
-const CACHE='amami-atlas-shell-v1.9';
-const ASSETS=['./','./index.html','./style.css?v=1.9','./app.js?v=1.9','./daily-facts.js?v=1.9','./assets/maps/manifest.json','./assets/maps/manifest.js','./assets/lookups/map04.js?v=1.9','./assets/lookups/map05.js?v=1.9','./assets/lookups/map09.js?v=1.9'];
+const CACHE='amami-atlas-shell-v1.10';
+const ASSETS=['./','./index.html','./style.css?v=1.10','./app.js?v=1.10','./daily-facts.js?v=1.10','./assets/maps/manifest.json','./assets/maps/manifest.js','./assets/lookups/map04.js?v=1.10','./assets/lookups/map05.js?v=1.10','./assets/lookups/map09.js?v=1.10','./assets/lookups/map10.js?v=1.10'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('amami-atlas-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

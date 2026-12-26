@@ -125,6 +125,7 @@ function clearLookup(){
 function configureLookup(id,record){
  clearLookup();
  lookupConfig=lookupAvailable(id,record);
+ if(lookupConfig&&activePage!==lookupConfig.page-1)lookupConfig=null;
  lookupEnabled=true;
  $('lookupToggle').hidden=!lookupConfig;
  $('lookupToggle').setAttribute('aria-pressed','true');
@@ -158,13 +159,16 @@ function getMask(conf){
 }
 function lookupText(title,names,detail){
  $('lookupResultTitle').textContent=title;
+ $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&lookupConfig.title==='地生態学図');
  const result=$('lookupResults');result.replaceChildren();
  for(const item of names){
   const row=document.createElement('div');row.className='lookup-result';
   const chip=document.createElement('span');chip.className='lookup-swatch';chip.style.backgroundColor=item.color;
   const text=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('span');
   name.textContent=item.name;meta.textContent=[item.group,item.detail||item.period].filter(Boolean).join(' · ');
-  text.append(name,meta);row.append(chip,text);result.append(row);
+  text.append(name,meta);
+  if(item.fields){const fields=document.createElement('dl');fields.className='lookup-fields';for(const [label,value] of item.fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;fields.append(dt,dd)}text.append(fields)}
+  row.append(chip,text);result.append(row);
  }
  if(detail){const note=document.createElement('p');note.textContent=detail;result.append(note)}
  positionLookup();
