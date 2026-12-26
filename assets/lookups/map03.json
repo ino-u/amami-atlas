@@ -1,0 +1,49 @@
+{
+  "3": {
+    "title": "地形",
+    "hint": "地図上をタップすると、地形の種類・大区分を表示します（参考）",
+    "page": 1,
+    "mask": "./assets/lookups/map03-1.png",
+    "width": 4200,
+    "height": 2100,
+    "sourceSha256": "bf01baaf03def114543cbda8c88de6280565c21add4d02e2abf1347c0b231f60",
+    "classes": {
+      "1": {
+        "color": "#ba9d8b",
+        "group": "山地",
+        "name": "中起伏山地",
+        "detail": "起伏が中程度の山地"
+      },
+      "2": {
+        "color": "#cfb89a",
+        "group": "山地",
+        "name": "小起伏山地",
+        "detail": "起伏が比較的小さい山地"
+      },
+      "3": {
+        "color": "#f9bb96",
+        "group": "丘陵地",
+        "name": "大起伏丘陵地",
+        "detail": "起伏が比較的大きい丘陵地"
+      },
+      "4": {
+        "color": "#f9c5bd",
+        "group": "丘陵地",
+        "name": "小起伏丘陵地",
+        "detail": "起伏が比較的小さい丘陵地"
+      },
+      "5": {
+        "color": "#e9e9ad",
+        "group": "台地",
+        "name": "岩石台地（上位）",
+        "detail": "岩石からなる上位の台地"
+      },
+      "6": {
+        "color": "#94c6e6",
+        "group": "低地",
+        "name": "三角州性低地",
+        "detail": "河川の堆積作用で形成された低地"
+      }
+    }
+  }
+}
