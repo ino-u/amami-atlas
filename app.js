@@ -159,7 +159,7 @@ function getMask(conf){
 }
 function lookupText(title,names,detail){
  $('lookupResultTitle').textContent=title;
- $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&lookupConfig.title==='地生態学図');
+ $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels));
  const result=$('lookupResults');result.replaceChildren();
  for(const item of names){
   const row=document.createElement('div');row.className='lookup-result';
@@ -188,6 +188,40 @@ function positionLookup(){
  pop.style.left=left+'px';pop.style.top=top+'px';
 }
 area.addEventListener('scroll',positionLookup,{passive:true});
+// Multi-survey maps store independent legend codes in separate RGB channels.
+// Only a class at the chosen point can be asserted; close boundaries are
+// candidates, and overlaps show each survey rather than hiding one.
+function inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius){
+ const centerIndex=4*((py-t)*w+px-l);
+ const centers=[],alternatives=[],notes=[];
+ let ambiguous=false,unlisted=false;
+ for(const ch of config.channels){
+  const center=pixels[centerIndex+ch];
+  if(center===config.unlistedCode)unlisted=true;
+  if(!config.classes[center])continue;
+  centers.push(center);
+  const tally={};let unknown=0,total=0;
+  for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
+   if(Math.hypot(l+dx-px,t+dy-py)>radius)continue;
+   total++;const code=pixels[4*(dy*w+dx)+ch];
+   if(config.classes[code])tally[code]=(tally[code]||0)+1;else unknown++;
+  }
+  const near=Object.entries(tally).filter(([k,n])=>Number(k)!==center&&n>=Math.max(2,total*.08));
+  if(near.length||unknown/total>.15)ambiguous=true;
+  for(const [k,n] of near)alternatives.push([Number(k),n/total]);
+ }
+ if(!centers.length){
+  lookupText('判定対象外',[],unlisted?'原図の凡例で特定できない色のため、分類しません。':config.noDataMessage);
+  return;
+ }
+ alternatives.sort((a,b)=>b[1]-a[1]);
+ const codes=[...new Set([...centers,...alternatives.slice(0,2).map(a=>a[0])])];
+ if(centers.length>1)notes.push('異なる調査の図示範囲が重なっています。調査年ごとに参照してください。');
+ if(ambiguous)notes.push('境界付近です。拡大して位置を再確認してください。');
+ if(unlisted)notes.push('凡例で特定できない色も含まれています。');
+ lookupText(ambiguous?'境界付近・候補':centers.length>1?'沿岸域（複数調査・参考）':config.title+'（参考）',
+   codes.map(k=>config.classes[k]),notes.join(' '));
+}
 async function inspectLocation(clientX,clientY){
  if(!lookupConfig||!lookupEnabled||activePage!==lookupConfig.page-1||!$('mapImage').naturalWidth)return;
  const rect=$('mapImage').getBoundingClientRect();
@@ -203,6 +237,7 @@ async function inspectLocation(clientX,clientY){
   const radius=Math.max(2,Math.min(15,Math.round(2.5*config.width/rect.width)));
   const l=Math.max(0,px-radius),t=Math.max(0,py-radius),w=Math.min(config.width,px+radius+1)-l,h=Math.min(config.height,py+radius+1)-t;
   const pixels=ctx.getImageData(l,t,w,h).data;
+  if(config.channels){inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius);return}
   const center=pixels[4*((py-t)*w+px-l)];
   if(!config.classes[center]){lookupText('判定対象外',[],'海域・凡例・参照データのない位置です。');return}
   const tally={};let unknown=0,total=0;
