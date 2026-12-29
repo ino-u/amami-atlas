@@ -239,7 +239,7 @@ async function inspectLocation(clientX,clientY){
   const pixels=ctx.getImageData(l,t,w,h).data;
   if(config.channels){inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius);return}
   const center=pixels[4*((py-t)*w+px-l)];
-  if(!config.classes[center]){lookupText('判定対象外',[],config.noDataMessage||'海域・凡例・参照データのない位置です。');return}
+  if(!config.classes[center]){lookupText('判定対象外',[],center===config.unlistedCode?'原図の凡例で特定できない色のため、分類しません。':(config.noDataMessage||'海域・凡例・参照データのない位置です。'));return}
   const tally={};let unknown=0,total=0;
   for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
    if(Math.hypot(l+dx-px,t+dy-py)>radius)continue;
