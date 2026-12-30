@@ -1,5 +1,5 @@
-const CACHE='amami-atlas-shell-v1.16';
-const ASSETS=['./','./index.html','./style.css?v=1.16','./app.js?v=1.16','./daily-facts.js?v=1.16','./assets/maps/manifest.json','./assets/maps/manifest.js','./assets/lookups/map04.js?v=1.16','./assets/lookups/map03.js?v=1.16','./assets/lookups/map05.js?v=1.16','./assets/lookups/map06.js?v=1.16','./assets/lookups/map07.js?v=1.16','./assets/lookups/map09.js?v=1.16','./assets/lookups/map10.js?v=1.16','./assets/lookups/map11.js?v=1.16','./assets/lookups/map12.js?v=1.16','./assets/lookups/map16.js?v=1.16'];
+const CACHE='amami-atlas-shell-v1.17';
+const ASSETS=['./','./index.html','./style.css?v=1.17','./app.js?v=1.17','./daily-facts.js?v=1.17','./assets/maps/manifest.json','./assets/maps/manifest.js','./assets/lookups/map04.js?v=1.17','./assets/lookups/map03.js?v=1.17','./assets/lookups/map01.js?v=1.17','./assets/lookups/map05.js?v=1.17','./assets/lookups/map06.js?v=1.17','./assets/lookups/map07.js?v=1.17','./assets/lookups/map09.js?v=1.17','./assets/lookups/map10.js?v=1.17','./assets/lookups/map11.js?v=1.17','./assets/lookups/map12.js?v=1.17','./assets/lookups/map16.js?v=1.17'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('amami-atlas-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
