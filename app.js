@@ -159,7 +159,7 @@ function getMask(conf){
 }
 function lookupText(title,names,detail){
  $('lookupResultTitle').textContent=title;
- $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels));
+ $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels||!!lookupConfig.areaBits));
  const result=$('lookupResults');result.replaceChildren();
  for(const item of names){
   const row=document.createElement('div');row.className='lookup-result';
@@ -222,6 +222,33 @@ function inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius){
  lookupText(ambiguous?'境界付近・候補':centers.length>1?'沿岸域（複数調査・参考）':config.title+'（参考）',
    codes.map(k=>config.classes[k]),notes.join(' '));
 }
+// Independent membership bits preserve all overlapping protection areas.
+// Point symbols are tested only at the exact tapped pixel, never inferred
+// from nearby labels or the extent of a monument's legal designation.
+function inspectAreaBits(config,pixels,px,py,l,t,w,h,radius){
+ const idx=4*((py-t)*w+px-l),center=pixels[idx],symbol=pixels[idx+1];
+ const tally=new Map(config.areaBits.map(a=>[a.bit,0]));
+ let total=0;
+ for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
+  if(Math.hypot(l+dx-px,t+dy-py)>radius)continue;
+  total++;const v=pixels[4*(dy*w+dx)];
+  for(const a of config.areaBits)if(v&a.bit)tally.set(a.bit,tally.get(a.bit)+1);
+ }
+ const names=[];let ambiguous=false,inside=0;
+ for(const a of config.areaBits){
+  const inArea=!!(center&a.bit),fraction=tally.get(a.bit)/total;
+  if(inArea){inside++;if(fraction<.85){ambiguous=true;names.push({...a,name:'境界候補：'+a.name})}else names.push(a)}
+  else if(fraction>=.15){ambiguous=true;names.push({...a,name:'境界候補：'+a.name})}
+ }
+ const marker=config.pointSymbols[symbol];
+ if(marker)names.push(marker);
+ if(!names.length){lookupText('判定対象外',[],config.noDataMessage);return}
+ const notes=[];
+ if(inside>1)notes.push('複数の保護制度が重なっています。');
+ if(ambiguous)notes.push('境界付近です。拡大して位置を再確認してください。');
+ notes.push('2023年版の参考情報です。最新の指定・規制は公式資料で確認してください。');
+ lookupText(ambiguous?'境界付近・候補':config.title+'（参考）',names,notes.join(' '));
+}
 async function inspectLocation(clientX,clientY){
  if(!lookupConfig||!lookupEnabled||activePage!==lookupConfig.page-1||!$('mapImage').naturalWidth)return;
  const rect=$('mapImage').getBoundingClientRect();
@@ -237,6 +264,7 @@ async function inspectLocation(clientX,clientY){
   const radius=Math.max(2,Math.min(15,Math.round(2.5*config.width/rect.width)));
   const l=Math.max(0,px-radius),t=Math.max(0,py-radius),w=Math.min(config.width,px+radius+1)-l,h=Math.min(config.height,py+radius+1)-t;
   const pixels=ctx.getImageData(l,t,w,h).data;
+  if(config.areaBits){inspectAreaBits(config,pixels,px,py,l,t,w,h,radius);return}
   if(config.channels){inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius);return}
   const center=pixels[4*((py-t)*w+px-l)];
   if(!config.classes[center]){lookupText('判定対象外',[],center===config.unlistedCode?'原図の凡例で特定できない色のため、分類しません。':(config.noDataMessage||'海域・凡例・参照データのない位置です。'));return}
