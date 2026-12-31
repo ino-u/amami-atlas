@@ -159,7 +159,7 @@ function getMask(conf){
 }
 function lookupText(title,names,detail){
  $('lookupResultTitle').textContent=title;
- $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels||!!lookupConfig.areaBits));
+ $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels||!!lookupConfig.areaBits||!!lookupConfig.hydrology));
  const result=$('lookupResults');result.replaceChildren();
  for(const item of names){
   const row=document.createElement('div');row.className='lookup-result';
@@ -249,6 +249,28 @@ function inspectAreaBits(config,pixels,px,py,l,t,w,h,radius){
  notes.push('2023年版の参考情報です。最新の指定・規制は公式資料で確認してください。');
  lookupText(ambiguous?'境界付近・候補':config.title+'（参考）',names,notes.join(' '));
 }
+// Map8: an exact mapped river stroke does not establish basin membership,
+// and a coloured DEM catchment does not establish the name of its outlet.
+function inspectHydrology(config,pixels,px,py,l,t,w,h,radius){
+ const idx=4*((py-t)*w+px-l),basin=pixels[idx],river=pixels[idx+1],lake=pixels[idx+2];
+ const names=[],notes=[];
+ if(config.rivers[river])names.push(config.rivers[river]);
+ if(lake===1)names.push(config.lake);
+ let total=0,same=0,mapped=0;
+ for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
+  if(Math.hypot(l+dx-px,t+dy-py)>radius)continue;
+  total++;const b=pixels[4*(dy*w+dx)];if(b===basin)same++;if(b)mapped++;
+ }
+ let border=false;
+ if(basin&&config.basins[basin]){
+  border=same/total<.85;
+  names.push({name:border?'境界付近：標高から算出した流域':'標高から算出した流域',color:config.basins[basin],group:'DEMによる流域',detail:'原図の流域区分。河川名・流域名は推定しません。'});
+ }else if(mapped/total>=.15){border=true;notes.push('原図の流域算出範囲の境界付近です。')}
+ if(!basin)notes.push('この位置は原図に流域の算出結果がありません。河川がないという意味ではありません。');
+ if(border)notes.push('拡大して位置を再確認してください。');
+ if(names.length||border)notes.push('刊行時点の参考情報で、洪水・浸水リスクを示す地図ではありません。');
+ lookupText(names.length||border?(border?'流域境界付近（参考）':config.title+'（参考）'):'判定対象外',names,notes.join(' '));
+}
 async function inspectLocation(clientX,clientY){
  if(!lookupConfig||!lookupEnabled||activePage!==lookupConfig.page-1||!$('mapImage').naturalWidth)return;
  const rect=$('mapImage').getBoundingClientRect();
@@ -264,6 +286,7 @@ async function inspectLocation(clientX,clientY){
   const radius=Math.max(2,Math.min(15,Math.round(2.5*config.width/rect.width)));
   const l=Math.max(0,px-radius),t=Math.max(0,py-radius),w=Math.min(config.width,px+radius+1)-l,h=Math.min(config.height,py+radius+1)-t;
   const pixels=ctx.getImageData(l,t,w,h).data;
+  if(config.hydrology){inspectHydrology(config,pixels,px,py,l,t,w,h,radius);return}
   if(config.areaBits){inspectAreaBits(config,pixels,px,py,l,t,w,h,radius);return}
   if(config.channels){inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius);return}
   const center=pixels[4*((py-t)*w+px-l)];
