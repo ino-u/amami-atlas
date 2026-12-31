@@ -159,7 +159,7 @@ function getMask(conf){
 }
 function lookupText(title,names,detail){
  $('lookupResultTitle').textContent=title;
- $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels||!!lookupConfig.areaBits||!!lookupConfig.hydrology));
+ $('lookupPopup').classList.toggle('lookup-composite',!!lookupConfig&&(lookupConfig.title==='地生態学図'||!!lookupConfig.channels||!!lookupConfig.areaBits||!!lookupConfig.hydrology||!!lookupConfig.cultureSymbols));
  const result=$('lookupResults');result.replaceChildren();
  for(const item of names){
   const row=document.createElement('div');row.className='lookup-result';
@@ -286,6 +286,14 @@ async function inspectLocation(clientX,clientY){
   const radius=Math.max(2,Math.min(15,Math.round(2.5*config.width/rect.width)));
   const l=Math.max(0,px-radius),t=Math.max(0,py-radius),w=Math.min(config.width,px+radius+1)-l,h=Math.min(config.height,py+radius+1)-t;
   const pixels=ctx.getImageData(l,t,w,h).data;
+  if(config.cultureSymbols){
+   const idx=4*((py-t)*w+px-l);
+   const names=[...new Set([pixels[idx],pixels[idx+1],pixels[idx+2]])].map(k=>config.cultureSymbols[k]).filter(Boolean);
+   if(!names.length){lookupText('判定対象外',[],config.noDataMessage);return}
+   lookupText(names.length>1?'記号の重なり（候補）':'文化財（参考）',names,
+    (names.length>1?'複数の記号が重なる位置です。拡大して確認してください。 ':'')+'2023年版の記号位置です。指定範囲・最新の指定状況は公式資料で確認してください。');
+   return;
+  }
   if(config.hydrology){inspectHydrology(config,pixels,px,py,l,t,w,h,radius);return}
   if(config.areaBits){inspectAreaBits(config,pixels,px,py,l,t,w,h,radius);return}
   if(config.channels){inspectSurveyLayers(config,pixels,px,py,l,t,w,h,radius);return}
